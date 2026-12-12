@@ -802,6 +802,9 @@ message SwitchStateResponse {
   fixed32 key = 1 [(force) = true];
   bool state = 2;
   uint32 device_id = 3 [(field_ifdef) = "USE_DEVICES"];
+  // Backported from API 1.17 (ESPHome a1b0e85a9e).
+  // Keep until adopting an upstream schema with this field and equivalent Noise tests.
+  bool missing_state = 4;
 }
 message SwitchCommandRequest {
   option (id) = 33;
@@ -1243,6 +1246,9 @@ message ClimateStateResponse {
   float current_humidity = 14;
   float target_humidity = 15;
   uint32 device_id = 16 [(field_ifdef) = "USE_DEVICES"];
+  // Backported from API 1.17 (ESPHome a1b0e85a9e).
+  // Keep until adopting an upstream schema with this field and equivalent Noise tests.
+  bool missing_state = 17;
 }
 message ClimateCommandRequest {
   option (id) = 48;

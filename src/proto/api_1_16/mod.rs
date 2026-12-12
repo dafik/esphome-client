@@ -683,6 +683,10 @@ pub struct SwitchStateResponse {
     pub state: bool,
     #[prost(uint32, tag = "3")]
     pub device_id: u32,
+    /// Backported from API 1.17 (ESPHome a1b0e85a9e).
+    /// Keep until adopting an upstream schema with this field and equivalent Noise tests.
+    #[prost(bool, tag = "4")]
+    pub missing_state: bool,
 }
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct SwitchCommandRequest {
@@ -1077,6 +1081,10 @@ pub struct ClimateStateResponse {
     pub target_humidity: f32,
     #[prost(uint32, tag = "16")]
     pub device_id: u32,
+    /// Backported from API 1.17 (ESPHome a1b0e85a9e).
+    /// Keep until adopting an upstream schema with this field and equivalent Noise tests.
+    #[prost(bool, tag = "17")]
+    pub missing_state: bool,
 }
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ClimateCommandRequest {
